@@ -1,0 +1,7 @@
+# Local PHP database settings and database exports.
+/project-php/connection/connection.local.php
+/project-php/database/*.sql
+
+# Local operating-system files.
+.DS_Store
+Thumbs.db

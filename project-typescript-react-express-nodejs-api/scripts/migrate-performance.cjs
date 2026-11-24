@@ -4,7 +4,7 @@ const {createRequire} = require('node:module');
 const backendRequire = createRequire(path.resolve(__dirname, '../backend/package.json'));
 backendRequire('dotenv').config({path:path.resolve(__dirname, '../backend/.env'),quiet:true});
 const mysql = backendRequire('mysql2/promise');
-const manifest = require('../../database/performance-indexes.json');
+const manifest = require('../database/performance-indexes.json');
 
 (async()=>{
  const conn=await mysql.createConnection({host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',database:process.env.DB_NAME||'elearning_db',connectTimeout:5000});

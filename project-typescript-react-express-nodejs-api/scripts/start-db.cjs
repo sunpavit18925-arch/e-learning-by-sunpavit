@@ -18,7 +18,7 @@ async function main(){
    const result=spawnSync(exe('mysql_install_db'),[`--datadir=${data}`,'--port=3308'],{windowsHide:true,encoding:'utf8'});
    if(result.status!==0)throw Error(result.stderr||result.stdout||'สร้างฐานข้อมูลไม่สำเร็จ');
   }
-  const server=spawn(exe('mysqld'),[`--defaults-file=${path.join(data,'my.ini')}`,'--bind-address=127.0.0.1'],{detached:true,windowsHide:true,stdio:'ignore'});server.unref();
+  const server=spawn(exe('mysqld'),[`--defaults-file=${path.join(data,'my.ini')}`,`--datadir=${data}`,'--bind-address=127.0.0.1'],{detached:true,windowsHide:true,stdio:'ignore'});server.unref();
   for(let i=0;i<40&&!conn;i++){await new Promise(r=>setTimeout(r,250));conn=await connection()}
   if(!conn)throw Error('ไม่สามารถเริ่ม MariaDB ที่พอร์ต 3308');
  }

@@ -1,7 +1,8 @@
 {
-  "name": "same-project-typescript-react-express-nodejs-api",
+  "name": "project-typescript-react-express-nodejs-api",
   "private": true,
   "scripts": {
+    "install:all": "npm ci && npm ci --prefix backend && npm ci --prefix frontend",
     "dev": "npm run db && concurrently -k \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
     "build": "npm run build --prefix backend && npm run build --prefix frontend",
     "db": "node scripts/start-db.cjs",
