@@ -3,13 +3,15 @@
 import { useEffect, useState } from 'react';
 
 const SHOW_DELAY_MS = 800;
-const RETRY_INTERVAL_MS = 2000;
-const REQUEST_TIMEOUT_MS = 20000;
+const RETRY_INTERVAL_MS = 2500;
+const REQUEST_TIMEOUT_MS = 15000;
+const ALLOW_DISMISS_AFTER_MS = 20000;
 const MAX_WAIT_SECONDS = 90;
 
 export default function ServerWakeBanner() {
   const [visible, setVisible] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [canDismiss, setCanDismiss] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
@@ -53,13 +55,20 @@ export default function ServerWakeBanner() {
           markReady();
           return;
         }
+        // Misconfigured proxy (e.g. missing BACKEND_URL on Vercel returns 404 immediately)
+        if (res.status === 404) {
+          setCanDismiss(true);
+          setTimedOut(true);
+          return;
+        }
       } catch {
         clearTimeout(reqTimeout);
       }
 
       if (cancelled || ready) return;
-      const secs = Math.floor((Date.now() - startedAt) / 1000);
-      if (secs >= MAX_WAIT_SECONDS) {
+      const ms = Date.now() - startedAt;
+      if (ms >= ALLOW_DISMISS_AFTER_MS) setCanDismiss(true);
+      if (ms / 1000 >= MAX_WAIT_SECONDS) {
         setTimedOut(true);
         return;
       }
@@ -133,7 +142,7 @@ export default function ServerWakeBanner() {
           </p>
         </div>
 
-        {timedOut && (
+        {canDismiss && (
           <button
             type="button"
             onClick={() => setVisible(false)}
