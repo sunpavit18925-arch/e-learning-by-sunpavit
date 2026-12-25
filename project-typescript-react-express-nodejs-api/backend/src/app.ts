@@ -21,7 +21,12 @@ app.use(
         return;
       }
       const normalized = origin.replace(/\/+$/, '');
-      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+      if (
+        allowedOrigins.includes('*') ||
+        allowedOrigins.includes(normalized) ||
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized) ||
+        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalized)
+      ) {
         callback(null, true);
         return;
       }
