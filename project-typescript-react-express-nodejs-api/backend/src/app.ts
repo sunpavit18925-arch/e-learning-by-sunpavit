@@ -3,14 +3,68 @@ import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import routes from './routes/courseRoutes';
+
 const app = express();
-app.use(cors({origin:process.env.WEB_ORIGIN || 'http://localhost:3000'}));
-app.use(express.json({limit:'2mb'}));
+app.set('trust proxy', 1);
+
+const allowedOrigins = (process.env.WEB_ORIGIN || 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+        callback(null, true);
+        return;
+      }
+      callback(Object.assign(new Error('Origin not allowed by CORS'), { status: 403 }));
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json({ limit: '2mb' }));
+
 const uploadDir = path.resolve(__dirname, '../uploads');
-fs.mkdirSync(uploadDir,{recursive:true});
+fs.mkdirSync(uploadDir, { recursive: true });
 app.use('/uploads', express.static(uploadDir));
-app.use('/uploads', express.static(path.resolve(__dirname, '../assets/uploads')));
-app.use('/image', express.static(path.resolve(__dirname, '../assets/image')));
+
+const assetUploads = path.resolve(__dirname, '../assets/uploads');
+if (fs.existsSync(assetUploads)) {
+  app.use('/uploads', express.static(assetUploads));
+}
+
+const assetImages = path.resolve(__dirname, '../assets/image');
+if (fs.existsSync(assetImages)) {
+  app.use('/image', express.static(assetImages));
+}
+
+app.get('/', (_req: Request, res: Response) => {
+  res.json({ status: 'ok', service: 'elearning-api' });
+});
+
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok' });
+});
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ status: 'ok' });
+});
+
 app.use('/api', routes);
-app.use((err: Error & {status?:number},_req:Request,res:Response,_next:NextFunction)=>{console.error(err.message);res.status(err.status || 500).json({message:err.status ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อหรือประมวลผลข้อมูล'})});
+
+app.use((err: Error & { status?: number }, _req: Request, res: Response, _next: NextFunction) => {
+  console.error(err.message);
+  res.status(err.status || 500).json({
+    message: err.status ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อหรือประมวลผลข้อมูล',
+  });
+});
+
 export default app;
