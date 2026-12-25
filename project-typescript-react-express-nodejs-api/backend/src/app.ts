@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import routes from './routes/courseRoutes';
+import { isMockDb } from './config/database';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -55,7 +56,7 @@ app.get('/health', (_req: Request, res: Response) => {
 });
 
 app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', database: isMockDb ? 'mock-memory' : 'mysql' });
 });
 
 app.use('/api', routes);

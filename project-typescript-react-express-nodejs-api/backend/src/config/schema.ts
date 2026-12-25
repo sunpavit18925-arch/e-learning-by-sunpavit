@@ -1,6 +1,11 @@
-﻿import {db} from './database';
-export async function ensureSchema(){
- await db.query(`CREATE TABLE IF NOT EXISTS contact_messages (
+﻿import { db, isMockDb } from './database';
+
+export async function ensureSchema() {
+  if (isMockDb) {
+    console.log('Using in-memory mock database (no external MySQL required)');
+    return;
+  }
+  await db.query(`CREATE TABLE IF NOT EXISTS contact_messages (
  message_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
  name VARCHAR(120) NOT NULL,email VARCHAR(254) NOT NULL,subject VARCHAR(200) NOT NULL,
  message TEXT NOT NULL,status ENUM('unread','read','resolved') NOT NULL DEFAULT 'unread',

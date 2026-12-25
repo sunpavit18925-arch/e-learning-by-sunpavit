@@ -1,9 +1,16 @@
-import mysql, { PoolOptions } from 'mysql2/promise';
+import mysql, { Pool, PoolOptions } from 'mysql2/promise';
 import 'dotenv/config';
+import { mockDb } from './mockDb';
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
+const dbHost = process.env.DB_HOST?.trim();
 const useSsl = process.env.DB_SSL === 'true' || process.env.DB_SSL === '1';
 const rejectUnauthorized = process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false';
+
+export const isMockDb =
+  process.env.USE_MOCK_DB === 'true' ||
+  process.env.USE_MOCK_DB === '1' ||
+  (!databaseUrl && !dbHost);
 
 function buildPoolConfig(): PoolOptions {
   if (databaseUrl) {
@@ -21,7 +28,7 @@ function buildPoolConfig(): PoolOptions {
   }
 
   return {
-    host: process.env.DB_HOST || '127.0.0.1',
+    host: dbHost || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
@@ -32,4 +39,4 @@ function buildPoolConfig(): PoolOptions {
   };
 }
 
-export const db = mysql.createPool(buildPoolConfig());
+export const db: Pool = isMockDb ? mockDb : mysql.createPool(buildPoolConfig());
