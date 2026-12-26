@@ -132,124 +132,292 @@ const likeToRegex = (pattern: string) => {
 
 const demoPassHash = '$2b$10$mockhashforinmemorydemomode0000000000000000000000000';
 
+// Usernames match demoController.ts whitelist
 const users: UserRow[] = [
-  { user_id: 1, username: 'sunpavit', first_name: 'Sunpavit', last_name: 'Admin', email: 'sunpavit@elearning.local', password_hash: demoPassHash, image: 'profile_1_1783414203.jpg', role: 'admin', created_at: daysAgo(120) },
-  { user_id: 2, username: 'teacher_jane', first_name: 'Jane', last_name: 'Srisuk', email: 'jane@elearning.local', password_hash: demoPassHash, image: 'pom.jpg', role: 'instructor', created_at: daysAgo(90) },
-  { user_id: 3, username: 'teacher_mike', first_name: 'Mike', last_name: 'Wattana', email: 'mike@elearning.local', password_hash: demoPassHash, image: 'pom2.jpg', role: 'instructor', created_at: daysAgo(85) },
-  { user_id: 4, username: 'teacher_harvey', first_name: 'Harvey', last_name: 'Chen', email: 'harvey@elearning.local', password_hash: demoPassHash, image: 'course_699fc415e5b8c.jpg', role: 'instructor', created_at: daysAgo(80) },
-  { user_id: 5, username: 'poppapon', first_name: 'Poppapon', last_name: 'Rattana', email: 'poppapon@elearning.local', password_hash: demoPassHash, image: 'course_6a4f46b873826.jpg', role: 'student', created_at: daysAgo(60) },
-  { user_id: 6, username: 'sunpawit', first_name: 'Sunpawit', last_name: 'Somchai', email: 'sunpawit@elearning.local', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'student', created_at: daysAgo(45) },
+  { user_id: 1, username: 'sunpavit', first_name: 'สรรพวิทย์', last_name: 'ตรงประกอบ', email: 'sunpavit@codelearn.dev', password_hash: demoPassHash, image: 'profile_1_1783414203.jpg', role: 'admin', created_at: daysAgo(180) },
+  { user_id: 2, username: 'teacher_jane', first_name: 'อ.เจนจิรา', last_name: 'ศรีสุข', email: 'jane@codelearn.dev', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'instructor', created_at: daysAgo(150) },
+  { user_id: 3, username: 'teacher_mike', first_name: 'อ.ไมค์', last_name: 'วัฒนา', email: 'mike@codelearn.dev', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'instructor', created_at: daysAgo(140) },
+  { user_id: 4, username: 'teacher_harvey', first_name: 'อ.ฮาร์วีย์', last_name: 'เฉิน', email: 'harvey@codelearn.dev', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'instructor', created_at: daysAgo(130) },
+  { user_id: 5, username: 'poppapon', first_name: 'ภพพนธ์', last_name: 'รัตนากร', email: 'poppapon@codelearn.dev', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'student', created_at: daysAgo(60) },
+  { user_id: 6, username: 'sunpawit', first_name: 'ธนากร', last_name: 'เจริญสุข', email: 'thanakorn@codelearn.dev', password_hash: demoPassHash, image: 'pic_default.jpg', role: 'student', created_at: daysAgo(45) },
 ];
 
 const categories: CategoryRow[] = [
-  { category_id: 1, name: 'Web Development' },
-  { category_id: 2, name: 'Programming' },
+  { category_id: 1, name: 'Frontend Development' },
+  { category_id: 2, name: 'Backend & API' },
   { category_id: 3, name: 'Database & SQL' },
-  { category_id: 4, name: 'UI/UX Design' },
-  { category_id: 5, name: 'Data & AI' },
+  { category_id: 4, name: 'Full-Stack Web' },
+  { category_id: 5, name: 'DevOps & Git' },
 ];
 
 const courses: CourseRow[] = [
-  { course_id: 1, title: 'พื้นฐาน HTML5, CSS3 และการสร้างเว็บสมัยใหม่', description: 'เรียนรู้โครงสร้างหน้าเว็บ การจัด Layout ด้วย Flexbox & Grid พร้อมพื้นฐาน Responsive Design สำหรับผู้เริ่มต้น', price: 0, instructor_id: 2, category_id: 1, thumbnail_url: 'course_696dde3c8c284.png', created_at: daysAgo(40) },
-  { course_id: 2, title: 'TypeScript และ Node.js API สำหรับมืออาชีพ', description: 'สร้าง REST API ด้วย Express และ TypeScript ตั้งแต่โครงสร้างโปรเจกต์ การจัดการสิทธิ์ ไปจนถึงการ Deploy จริง', price: 0, instructor_id: 3, category_id: 2, thumbnail_url: 'course_696ddfb5ca40c.jpg', created_at: daysAgo(35) },
-  { course_id: 3, title: 'ออกแบบฐานข้อมูล MySQL และเขียน Query ให้เร็ว', description: 'เจาะลึกการออกแบบ Schema, Normalization, การสร้าง Index และการปรับประสิทธิภาพคำสั่ง SQL', price: 0, instructor_id: 4, category_id: 3, thumbnail_url: 'course_698d6729a712f.png', created_at: daysAgo(30) },
-  { course_id: 4, title: 'Next.js App Router & React 19 Full Course', description: 'พัฒนาเว็บแอปสมัยใหม่ด้วย Next.js App Router, Components, State Management และ Tailwind CSS', price: 0, instructor_id: 2, category_id: 1, thumbnail_url: 'course_19_1770628194.jpg', created_at: daysAgo(25) },
-  { course_id: 5, title: 'UI/UX Design ด้วยหลักการ Usability', description: 'เรียนรู้การวาง Wireframe, User Flow, Color Contrast และออกแบบหน้าจอให้ใช้งานง่ายบนทุกอุปกรณ์', price: 0, instructor_id: 3, category_id: 4, thumbnail_url: 'course_30_1770628215.jpg', created_at: daysAgo(20) },
-  { course_id: 6, title: 'Intro to Python & Data Analysis', description: 'เริ่มต้นวิเคราะห์ข้อมูลด้วย Python พร้อมแนวคิดการจัดการข้อมูลและสรุปผลเชิงสถิติเบื้องต้น', price: 0, instructor_id: 4, category_id: 5, thumbnail_url: 'course_699fc415e5b8c.jpg', created_at: daysAgo(15) },
-  { course_id: 7, title: 'Git & GitHub สำหรับการทำงานเป็นทีม', description: 'เข้าใจการสร้าง Branch, Pull Request, Code Review และจัดการ Merge Conflict อย่างมั่นใจ', price: 0, instructor_id: 2, category_id: 2, thumbnail_url: 'course_6a4f46b873826.jpg', created_at: daysAgo(10) },
+  {
+    course_id: 1,
+    title: 'HTML5 & CSS3 จากศูนย์สู่การสร้างเว็บไซต์จริง',
+    description:
+      'ปูพื้นฐานการพัฒนาเว็บตั้งแต่ Semantic HTML5, โครงสร้างเอกสารที่เป็นมิตรต่อ SEO, การจัด Layout ด้วย Flexbox & CSS Grid และหลักการออกแบบ Responsive Design ให้สวยงามทุกหน้าจอ',
+    price: 0,
+    instructor_id: 2,
+    category_id: 1,
+    thumbnail_url: 'course_696dde3c8c284.png',
+    created_at: daysAgo(48),
+  },
+  {
+    course_id: 2,
+    title: 'Modern JavaScript (ES6+) สำหรับนักพัฒนาเว็บ',
+    description:
+      'เข้าใจหัวใจของภาษา JavaScript ทั้ง Variables, Scope, Array Methods, DOM Manipulation, Async/Await และ Fetch API เพื่อต่อยอดสู่ React, Next.js และ Node.js อย่างมั่นใจ',
+    price: 0,
+    instructor_id: 2,
+    category_id: 1,
+    thumbnail_url: 'course_696ddfb5ca40c.jpg',
+    created_at: daysAgo(42),
+  },
+  {
+    course_id: 3,
+    title: 'Node.js & Express REST API ระดับ Production',
+    description:
+      'สร้าง Backend API อย่างเป็นระบบตั้งแต่ Routing, Middleware, Authentication (JWT), Error Handling และการจัดการโครงสร้างโปรเจกต์ให้พร้อม Deploy ขึ้น Cloud จริง',
+    price: 0,
+    instructor_id: 3,
+    category_id: 2,
+    thumbnail_url: 'course_698d6729a712f.png',
+    created_at: daysAgo(35),
+  },
+  {
+    course_id: 4,
+    title: 'SQL & Relational Database Design (MySQL 8)',
+    description:
+      'เจาะลึกการออกแบบฐานข้อมูลแบบ 3NF, Foreign Key & Constraints, การเขียน JOIN/Subquery/CTE/Window Function และการสร้าง Composite Index เพื่อให้ Query ทำงานได้เร็ว',
+    price: 0,
+    instructor_id: 4,
+    category_id: 3,
+    thumbnail_url: 'course_19_1770628194.jpg',
+    created_at: daysAgo(28),
+  },
+  {
+    course_id: 5,
+    title: 'Git & GitHub Workflow สำหรับทีมพัฒนาซอฟต์แวร์',
+    description:
+      'ฝึกใช้คำสั่ง Git ที่ใช้จริงทุกวัน ได้แก่ init, add, commit, branch, merge, Pull Request, Code Review และวิธีแก้ Merge Conflict อย่างปลอดภัยในทีม',
+    price: 0,
+    instructor_id: 3,
+    category_id: 5,
+    thumbnail_url: 'course_30_1770628215.jpg',
+    created_at: daysAgo(20),
+  },
+  {
+    course_id: 6,
+    title: 'Full-Stack Web Development Bootcamp',
+    description:
+      'เรียนรู้ภาพรวมการเชื่อมโยง Frontend, Backend API และ Database เข้าด้วยกัน ตั้งแต่การวางสถาปัตยกรรมระบบ การเรียก API ไปจนถึงการนำเว็บขึ้นใช้งานจริงบน Vercel และ Render',
+    price: 0,
+    instructor_id: 4,
+    category_id: 4,
+    thumbnail_url: 'course_699fc415e5b8c.jpg',
+    created_at: daysAgo(12),
+  },
 ];
 
+// Every lesson uses a real, embeddable YouTube programming tutorial
 const lessons: LessonRow[] = [
-  { lesson_id: 1, course_id: 1, title: 'แนะนำโครงสร้าง HTML5', content_type: 'text', content_url: 'HTML5 ใช้ semantic tags เช่น header, nav, main, section, footer เพื่อทำให้โค้ดอ่านง่ายและดีต่อ SEO', order_index: 1 },
-  { lesson_id: 2, course_id: 1, title: 'จัดเลย์เอาต์ด้วย Flexbox และ Grid', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=fYq5PXgSsbE', order_index: 2 },
-  { lesson_id: 3, course_id: 1, title: 'Responsive Design และ Media Query', content_type: 'text', content_url: 'ออกแบบ Mobile-first ด้วย Tailwind CSS เช่น sm:, md:, lg:, xl: เพื่อรองรับทุกขนาดหน้าจอ', order_index: 3 },
-  { lesson_id: 4, course_id: 2, title: 'ตั้งค่า TypeScript Project', content_type: 'text', content_url: 'ตั้งค่า tsconfig.json และแยกโฟลเดอร์ controllers, routes, middlewares และ config อย่างเป็นระบบ', order_index: 1 },
-  { lesson_id: 5, course_id: 2, title: 'สร้าง Express REST API', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=SccSCuHhOw0', order_index: 2 },
-  { lesson_id: 6, course_id: 3, title: 'พื้นฐาน Relational Database', content_type: 'text', content_url: 'ทำความเข้าใจ Primary Key, Foreign Key และความสัมพันธ์แบบ 1:1, 1:N, M:N', order_index: 1 },
-  { lesson_id: 7, course_id: 3, title: 'การใช้ Index เพื่อเพิ่มความเร็ว', content_type: 'text', content_url: 'สร้าง Composite Index ให้ตรงกับเงื่อนไข WHERE และ ORDER BY เพื่อลด Full Table Scan', order_index: 2 },
-  { lesson_id: 8, course_id: 4, title: 'ทำความรู้จัก App Router', content_type: 'text', content_url: 'จัดการ routing ด้วยไฟล์ page.tsx และ layout.tsx ภายใต้โฟลเดอร์ src/app', order_index: 1 },
-  { lesson_id: 9, course_id: 5, title: 'หลักการออกแบบ User Flow', content_type: 'text', content_url: 'เริ่มจากการเข้าใจเป้าหมายผู้ใช้ ลดขั้นตอนที่ไม่จำเป็น และใช้ข้อความปุ่มที่ชัดเจน', order_index: 1 },
-  { lesson_id: 10, course_id: 6, title: 'เริ่มต้น Python สำหรับงานข้อมูล', content_type: 'text', content_url: 'เรียนรู้ List, Dictionary, Function และการสรุปข้อมูลพื้นฐานด้วย Python', order_index: 1 },
-  { lesson_id: 11, course_id: 7, title: 'Branching และ Pull Request', content_type: 'text', content_url: 'แยก branch ตาม feature เพื่อป้องกันผลกระทบต่อ branch หลักและทำ review ได้ง่าย', order_index: 1 },
+  // Course 1: HTML5 & CSS3
+  { lesson_id: 1, course_id: 1, title: 'โครงสร้างพื้นฐานของ HTML5 และ Semantic Tags', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=kUMe1FH4CDg', order_index: 1 },
+  { lesson_id: 2, course_id: 1, title: 'จัดเลย์เอาต์หน้าเว็บด้วย CSS Flexbox ใน 15 นาที', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=fYq5PXgSsbE', order_index: 2 },
+  { lesson_id: 3, course_id: 1, title: 'เจาะลึก HTML Full Course สร้างหน้าเว็บตั้งแต่ต้นจนจบ', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=pQN-pnXPaVg', order_index: 3 },
+
+  // Course 2: Modern JavaScript
+  { lesson_id: 4, course_id: 2, title: 'JavaScript Crash Course: ตัวแปร, ฟังก์ชัน และ DOM', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=hdI2bqOjy3c', order_index: 1 },
+  { lesson_id: 5, course_id: 2, title: 'เชื่อมโยง Frontend กับข้อมูลจริงด้วย Fetch & Async', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=nu_pCVPKzTk', order_index: 2 },
+
+  // Course 3: Node.js & Express
+  { lesson_id: 6, course_id: 3, title: 'สร้าง REST API ด้วย Node.js และ Express.js', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=SccSCuHhOw0', order_index: 1 },
+  { lesson_id: 7, course_id: 3, title: 'ออกแบบระบบ Full-Stack เชื่อมต่อ API กับหน้าบ้าน', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=nu_pCVPKzTk', order_index: 2 },
+
+  // Course 4: SQL & Database
+  { lesson_id: 8, course_id: 4, title: 'SQL Full Course: SELECT, JOIN, GROUP BY และ Indexing', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=HXV3zeQKqGY', order_index: 1 },
+
+  // Course 5: Git & GitHub
+  { lesson_id: 9, course_id: 5, title: 'Git & GitHub Crash Course สำหรับการทำงานเป็นทีม', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=8JJ101D3knE', order_index: 1 },
+  { lesson_id: 10, course_id: 5, title: 'เจาะลึก Branching, Merge และ Pull Request Workflow', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=Uszj_k0DGsg', order_index: 2 },
+
+  // Course 6: Full-Stack Bootcamp
+  { lesson_id: 11, course_id: 6, title: 'Full Stack Web Development for Beginners', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=nu_pCVPKzTk', order_index: 1 },
+  { lesson_id: 12, course_id: 6, title: 'เชื่อมต่อ Backend Express API พร้อมใช้งานจริง', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=SccSCuHhOw0', order_index: 2 },
 ];
 
 const quizzes: QuizRow[] = [
-  { quiz_id: 1, course_id: 1, title: 'แบบทดสอบพื้นฐาน HTML5 & CSS3', time_limit: 10, passing_score: 60 },
-  { quiz_id: 2, course_id: 2, title: 'แบบทดสอบ TypeScript & Express API', time_limit: 15, passing_score: 60 },
-  { quiz_id: 3, course_id: 3, title: 'แบบทดสอบ MySQL & Indexing', time_limit: 15, passing_score: 60 },
+  { quiz_id: 1, course_id: 1, title: 'แบบทดสอบวัดผล: HTML5 & CSS3 Fundamentals', time_limit: 10, passing_score: 60 },
+  { quiz_id: 2, course_id: 2, title: 'แบบทดสอบวัดผล: Modern JavaScript (ES6+)', time_limit: 15, passing_score: 60 },
+  { quiz_id: 3, course_id: 3, title: 'แบบทดสอบวัดผล: Node.js & Express REST API', time_limit: 15, passing_score: 60 },
+  { quiz_id: 4, course_id: 4, title: 'แบบทดสอบวัดผล: SQL & Database Design', time_limit: 15, passing_score: 60 },
+  { quiz_id: 5, course_id: 5, title: 'แบบทดสอบวัดผล: Git & GitHub Workflow', time_limit: 10, passing_score: 60 },
 ];
 
 const questions: QuestionRow[] = [
-  { question_id: 1, quiz_id: 1, question_text: 'แท็กใดใน HTML5 ใช้สำหรับเนื้อหาหลักของหน้าเว็บ?', question_type: 'multiple_choice', points: 1 },
-  { question_id: 2, quiz_id: 1, question_text: 'คุณสมบัติ CSS ใดใช้จัดกึ่งกลางแนวนอนใน Flexbox?', question_type: 'multiple_choice', points: 1 },
-  { question_id: 3, quiz_id: 2, question_text: 'HTTP Status Code ใดหมายถึงสร้างข้อมูลใหม่สำเร็จ?', question_type: 'multiple_choice', points: 1 },
-  { question_id: 4, quiz_id: 2, question_text: 'ข้อใดคือประโยชน์หลักของ TypeScript?', question_type: 'multiple_choice', points: 1 },
-  { question_id: 5, quiz_id: 3, question_text: 'คำสั่งใดช่วยเร่งความเร็วการค้นหาข้อมูลใน MySQL?', question_type: 'multiple_choice', points: 1 },
+  // Quiz 1: HTML5 & CSS3
+  { question_id: 1, quiz_id: 1, question_text: 'แท็ก HTML5 ใดเหมาะที่สุดสำหรับครอบเนื้อหาหลักของหน้าเว็บ?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 2, quiz_id: 1, question_text: 'คุณสมบัติ CSS ใดใช้จัดเรียงไอเทมให้อยู่กึ่งกลางตามแกนหลักใน Flexbox?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 3, quiz_id: 1, question_text: 'แท็กใดมีความหมายเชิง Semantic สำหรับแถบเมนูนำทาง?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 4, quiz_id: 1, question_text: 'การออกแบบเว็บแบบ Mobile-First ควรเริ่มต้นเขียนสไตล์สำหรับหน้าจอใดก่อน?', question_type: 'multiple_choice', points: 1 },
+
+  // Quiz 2: JavaScript
+  { question_id: 5, quiz_id: 2, question_text: 'คำสั่งใดใน JavaScript ใช้ประกาศตัวแปรที่ไม่สามารถกำหนดค่าใหม่ (reassign) ได้?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 6, quiz_id: 2, question_text: 'เมธอดใดของ Array ใช้สร้างอาร์เรย์ใหม่จากการแปลงสมาชิกทุกตัว?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 7, quiz_id: 2, question_text: 'คำสำคัญ await ใช้ได้เฉพาะภายในฟังก์ชันประเภทใด?', question_type: 'multiple_choice', points: 1 },
+
+  // Quiz 3: Node.js & Express
+  { question_id: 8, quiz_id: 3, question_text: 'HTTP Status Code ใดใช้แจ้งว่าการสร้างข้อมูลใหม่ (POST) สำเร็จ?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 9, quiz_id: 3, question_text: 'HTTP Method ใดเหมาะสำหรับแก้ไขข้อมูลบางฟิลด์ของ resource ที่มีอยู่แล้ว?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 10, quiz_id: 3, question_text: 'ใน Express.js ฟังก์ชัน Middleware ต้องเรียกอะไรเพื่อส่งต่อการทำงานไปขั้นตอนถัดไป?', question_type: 'multiple_choice', points: 1 },
+
+  // Quiz 4: SQL
+  { question_id: 11, quiz_id: 4, question_text: 'คำสั่งใดใช้เพิ่มความเร็วในการค้นหาข้อมูลและลด Full Table Scan?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 12, quiz_id: 4, question_text: 'JOIN ประเภทใดจะคืนข้อมูลทั้งหมดจากตารางซ้ายแม้ไม่มีคู่ในตารางขวา?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 13, quiz_id: 4, question_text: 'ข้อใดคือเงื่อนไขที่ใช้กรองผลลัพธ์หลังทำการ GROUP BY?', question_type: 'multiple_choice', points: 1 },
+
+  // Quiz 5: Git
+  { question_id: 14, quiz_id: 5, question_text: 'คำสั่งใดใช้สร้าง branch ใหม่และสลับไปทำงานที่ branch นั้นทันที?', question_type: 'multiple_choice', points: 1 },
+  { question_id: 15, quiz_id: 5, question_text: 'คำสั่งใดใช้ดึงประวัติล่าสุดจาก remote โดยยังไม่ merge เข้าโค้ดในเครื่อง?', question_type: 'multiple_choice', points: 1 },
 ];
 
 const options: OptionRow[] = [
+  // Q1
   { option_id: 1, question_id: 1, option_text: '<main>', is_correct: 1 },
   { option_id: 2, question_id: 1, option_text: '<font>', is_correct: 0 },
-  { option_id: 3, question_id: 1, option_text: '<marquee>', is_correct: 0 },
-  { option_id: 4, question_id: 2, option_text: 'justify-content: center', is_correct: 1 },
-  { option_id: 5, question_id: 2, option_text: 'text-decoration: center', is_correct: 0 },
-  { option_id: 6, question_id: 2, option_text: 'font-weight: center', is_correct: 0 },
-  { option_id: 7, question_id: 3, option_text: '201 Created', is_correct: 1 },
-  { option_id: 8, question_id: 3, option_text: '404 Not Found', is_correct: 0 },
-  { option_id: 9, question_id: 3, option_text: '500 Internal Server Error', is_correct: 0 },
-  { option_id: 10, question_id: 4, option_text: 'ตรวจจับข้อผิดพลาดของชนิดข้อมูลตั้งแต่ตอนพัฒนา', is_correct: 1 },
-  { option_id: 11, question_id: 4, option_text: 'แทนที่ฐานข้อมูล MySQL', is_correct: 0 },
-  { option_id: 12, question_id: 4, option_text: 'ทำให้ไม่ต้องเขียน CSS', is_correct: 0 },
-  { option_id: 13, question_id: 5, option_text: 'CREATE INDEX', is_correct: 1 },
-  { option_id: 14, question_id: 5, option_text: 'DROP TABLE', is_correct: 0 },
-  { option_id: 15, question_id: 5, option_text: 'TRUNCATE TABLE', is_correct: 0 },
+  { option_id: 3, question_id: 1, option_text: '<br>', is_correct: 0 },
+  { option_id: 4, question_id: 1, option_text: '<span>', is_correct: 0 },
+  // Q2
+  { option_id: 5, question_id: 2, option_text: 'justify-content: center', is_correct: 1 },
+  { option_id: 6, question_id: 2, option_text: 'text-align: center', is_correct: 0 },
+  { option_id: 7, question_id: 2, option_text: 'margin: 0', is_correct: 0 },
+  { option_id: 8, question_id: 2, option_text: 'float: center', is_correct: 0 },
+  // Q3
+  { option_id: 9, question_id: 3, option_text: '<nav>', is_correct: 1 },
+  { option_id: 10, question_id: 3, option_text: '<div class="top">', is_correct: 0 },
+  { option_id: 11, question_id: 3, option_text: '<aside>', is_correct: 0 },
+  { option_id: 12, question_id: 3, option_text: '<section>', is_correct: 0 },
+  // Q4
+  { option_id: 13, question_id: 4, option_text: 'หน้าจอขนาดเล็ก (มือถือ) แล้วขยายขึ้นด้วย min-width', is_correct: 1 },
+  { option_id: 14, question_id: 4, option_text: 'หน้าจอทีวี 4K เท่านั้น', is_correct: 0 },
+  { option_id: 15, question_id: 4, option_text: 'หน้าจอเดสก์ท็อปแล้วปิดฟีเจอร์บนมือถือ', is_correct: 0 },
+  // Q5
+  { option_id: 16, question_id: 5, option_text: 'const', is_correct: 1 },
+  { option_id: 17, question_id: 5, option_text: 'var', is_correct: 0 },
+  { option_id: 18, question_id: 5, option_text: 'let', is_correct: 0 },
+  // Q6
+  { option_id: 19, question_id: 6, option_text: 'Array.prototype.map()', is_correct: 1 },
+  { option_id: 20, question_id: 6, option_text: 'Array.prototype.push()', is_correct: 0 },
+  { option_id: 21, question_id: 6, option_text: 'Array.prototype.pop()', is_correct: 0 },
+  // Q7
+  { option_id: 22, question_id: 7, option_text: 'async function', is_correct: 1 },
+  { option_id: 23, question_id: 7, option_text: 'constructor()', is_correct: 0 },
+  { option_id: 24, question_id: 7, option_text: 'for loop ปกติ', is_correct: 0 },
+  // Q8
+  { option_id: 25, question_id: 8, option_text: '201 Created', is_correct: 1 },
+  { option_id: 26, question_id: 8, option_text: '404 Not Found', is_correct: 0 },
+  { option_id: 27, question_id: 8, option_text: '401 Unauthorized', is_correct: 0 },
+  // Q9
+  { option_id: 28, question_id: 9, option_text: 'PATCH', is_correct: 1 },
+  { option_id: 29, question_id: 9, option_text: 'GET', is_correct: 0 },
+  { option_id: 30, question_id: 9, option_text: 'DELETE', is_correct: 0 },
+  // Q10
+  { option_id: 31, question_id: 10, option_text: 'next()', is_correct: 1 },
+  { option_id: 32, question_id: 10, option_text: 'continue()', is_correct: 0 },
+  { option_id: 33, question_id: 10, option_text: 'forward()', is_correct: 0 },
+  // Q11
+  { option_id: 34, question_id: 11, option_text: 'CREATE INDEX', is_correct: 1 },
+  { option_id: 35, question_id: 11, option_text: 'DROP TABLE', is_correct: 0 },
+  { option_id: 36, question_id: 11, option_text: 'TRUNCATE TABLE', is_correct: 0 },
+  // Q12
+  { option_id: 37, question_id: 12, option_text: 'LEFT JOIN', is_correct: 1 },
+  { option_id: 38, question_id: 12, option_text: 'INNER JOIN', is_correct: 0 },
+  { option_id: 39, question_id: 12, option_text: 'CROSS JOIN', is_correct: 0 },
+  // Q13
+  { option_id: 40, question_id: 13, option_text: 'HAVING', is_correct: 1 },
+  { option_id: 41, question_id: 13, option_text: 'ORDER BY', is_correct: 0 },
+  { option_id: 42, question_id: 13, option_text: 'LIMIT', is_correct: 0 },
+  // Q14
+  { option_id: 43, question_id: 14, option_text: 'git checkout -b feature/name', is_correct: 1 },
+  { option_id: 44, question_id: 14, option_text: 'git status --new', is_correct: 0 },
+  { option_id: 45, question_id: 14, option_text: 'git clone feature/name', is_correct: 0 },
+  // Q15
+  { option_id: 46, question_id: 15, option_text: 'git fetch', is_correct: 1 },
+  { option_id: 47, question_id: 15, option_text: 'git push --force', is_correct: 0 },
+  { option_id: 48, question_id: 15, option_text: 'git rm', is_correct: 0 },
 ];
 
 const enrollments: EnrollmentRow[] = [
-  { enrollment_id: 1, user_id: 5, course_id: 1, enrollment_date: daysAgo(14), progress_percentage: 100 },
-  { enrollment_id: 2, user_id: 5, course_id: 2, enrollment_date: daysAgo(7), progress_percentage: 50 },
-  { enrollment_id: 3, user_id: 6, course_id: 1, enrollment_date: daysAgo(5), progress_percentage: 67 },
+  { enrollment_id: 1, user_id: 5, course_id: 1, enrollment_date: daysAgo(18), progress_percentage: 100 },
+  { enrollment_id: 2, user_id: 5, course_id: 2, enrollment_date: daysAgo(12), progress_percentage: 50 },
+  { enrollment_id: 3, user_id: 5, course_id: 4, enrollment_date: daysAgo(6), progress_percentage: 100 },
+  { enrollment_id: 4, user_id: 6, course_id: 1, enrollment_date: daysAgo(14), progress_percentage: 67 },
+  { enrollment_id: 5, user_id: 6, course_id: 3, enrollment_date: daysAgo(5), progress_percentage: 50 },
 ];
 
 const lessonProgress: LessonProgressRow[] = [
-  { progress_id: 1, user_id: 5, lesson_id: 1, is_completed: 1, completed_at: daysAgo(13) },
-  { progress_id: 2, user_id: 5, lesson_id: 2, is_completed: 1, completed_at: daysAgo(12) },
-  { progress_id: 3, user_id: 5, lesson_id: 3, is_completed: 1, completed_at: daysAgo(11) },
-  { progress_id: 4, user_id: 5, lesson_id: 4, is_completed: 1, completed_at: daysAgo(6) },
-  { progress_id: 5, user_id: 6, lesson_id: 1, is_completed: 1, completed_at: daysAgo(4) },
-  { progress_id: 6, user_id: 6, lesson_id: 2, is_completed: 1, completed_at: daysAgo(3) },
+  { progress_id: 1, user_id: 5, lesson_id: 1, is_completed: 1, completed_at: daysAgo(17) },
+  { progress_id: 2, user_id: 5, lesson_id: 2, is_completed: 1, completed_at: daysAgo(16) },
+  { progress_id: 3, user_id: 5, lesson_id: 3, is_completed: 1, completed_at: daysAgo(15) },
+  { progress_id: 4, user_id: 5, lesson_id: 4, is_completed: 1, completed_at: daysAgo(11) },
+  { progress_id: 5, user_id: 5, lesson_id: 8, is_completed: 1, completed_at: daysAgo(4) },
+  { progress_id: 6, user_id: 6, lesson_id: 1, is_completed: 1, completed_at: daysAgo(13) },
+  { progress_id: 7, user_id: 6, lesson_id: 2, is_completed: 1, completed_at: daysAgo(10) },
+  { progress_id: 8, user_id: 6, lesson_id: 6, is_completed: 1, completed_at: daysAgo(3) },
 ];
 
 const quizAttempts: QuizAttemptRow[] = [
-  { attempt_id: 1, user_id: 5, quiz_id: 1, score_obtained: 100, is_passed: 1, time_spent_seconds: 95, attempt_date: daysAgo(10) },
-  { attempt_id: 2, user_id: 6, quiz_id: 1, score_obtained: 50, is_passed: 0, time_spent_seconds: 120, attempt_date: daysAgo(3) },
-  { attempt_id: 3, user_id: 6, quiz_id: 1, score_obtained: 100, is_passed: 1, time_spent_seconds: 110, attempt_date: daysAgo(2) },
+  { attempt_id: 1, user_id: 5, quiz_id: 1, score_obtained: 100, is_passed: 1, time_spent_seconds: 142, attempt_date: daysAgo(14) },
+  { attempt_id: 2, user_id: 5, quiz_id: 4, score_obtained: 100, is_passed: 1, time_spent_seconds: 168, attempt_date: daysAgo(4) },
+  { attempt_id: 3, user_id: 6, quiz_id: 1, score_obtained: 50, is_passed: 0, time_spent_seconds: 195, attempt_date: daysAgo(8) },
+  { attempt_id: 4, user_id: 6, quiz_id: 1, score_obtained: 75, is_passed: 1, time_spent_seconds: 160, attempt_date: daysAgo(7) },
 ];
 
 const studentAnswers: StudentAnswerRow[] = [];
 
 const notifications: NotificationRow[] = [
-  { noti_id: 1, user_id: 1, title: 'ยินดีต้อนรับสู่โหมด Mock Data', message: 'ระบบกำลังทำงานด้วยข้อมูลจำลองในหน่วยความจำ (In-Memory)', link: '/courses', is_read: 0, created_at: daysAgo(1) },
-  { noti_id: 2, user_id: 5, title: 'สอบผ่านหลักสูตร HTML5 & CSS3', message: 'คุณได้รับใบประกาศนียบัตรแล้ว สามารถดาวน์โหลดได้ที่หน้าคอร์ส', link: '/courses/1', is_read: 0, created_at: daysAgo(10) },
-  { noti_id: 3, user_id: 6, title: 'เปิดตัวคอร์สใหม่: Git & GitHub', message: 'เริ่มเรียนรู้การจัดการเวอร์ชันโค้ดได้แล้ววันนี้', link: '/courses/7', is_read: 0, created_at: daysAgo(9) },
+  { noti_id: 1, user_id: 1, title: 'มีข้อความติดต่อใหม่จากผู้เรียน', message: 'คุณกิตติพงศ์ สอบถามรายละเอียดหลักสูตร Node.js & Express REST API', link: '/admin/messages', is_read: 0, created_at: daysAgo(1) },
+  { noti_id: 2, user_id: 1, title: 'เปิดใช้งานหลักสูตรใหม่สำเร็จ', message: 'คอร์ส Full-Stack Web Development Bootcamp พร้อมให้ผู้เรียนเข้าศึกษาแล้ว', link: '/courses/6', is_read: 1, created_at: daysAgo(12) },
+  { noti_id: 3, user_id: 5, title: 'ยินดีด้วย! คุณสอบผ่าน HTML5 & CSS3', message: 'คุณทำคะแนนได้ 100% และสามารถดาวน์โหลดใบประกาศนียบัตร PDF ได้ทันที', link: '/courses/1', is_read: 0, created_at: daysAgo(14) },
+  { noti_id: 4, user_id: 5, title: 'ยินดีด้วย! คุณสอบผ่าน SQL & Database Design', message: 'คุณทำคะแนนได้ 100% เยี่ยมมาก!', link: '/courses/4', is_read: 0, created_at: daysAgo(4) },
+  { noti_id: 5, user_id: 6, title: 'คอร์สใหม่: Git & GitHub Workflow', message: 'เรียนรู้การจัดการ Branch และ Pull Request สำหรับการทำงานเป็นทีมได้แล้ววันนี้', link: '/courses/5', is_read: 0, created_at: daysAgo(9) },
 ];
 
 const contactMessages: ContactMessageRow[] = [
-  { message_id: 1, name: 'สมชาย ใจดี', email: 'somchai@example.com', subject: 'สอบถามการออกใบประกาศนียบัตร', message: 'หลังสอบผ่านแล้วสามารถเปิดใบประกาศ PDF ได้จากตรงไหนครับ?', status: 'unread', created_at: daysAgo(2), updated_at: daysAgo(2) },
+  {
+    message_id: 1,
+    name: 'กิตติพงศ์ แสงทอง',
+    email: 'kittipong@example.com',
+    subject: 'สอบถามพื้นฐานก่อนเรียน Node.js & Express',
+    message: 'ถ้ามีพื้นฐาน HTML/CSS และ JavaScript เบื้องต้นแล้ว สามารถเริ่มเรียนคอร์ส Node.js & Express REST API ต่อได้เลยไหมครับ?',
+    status: 'unread',
+    created_at: daysAgo(1),
+    updated_at: daysAgo(1),
+  },
+  {
+    message_id: 2,
+    name: 'ณัฐธิดา พรหมมา',
+    email: 'natthida@example.com',
+    subject: 'ขอคำแนะนำการรับใบประกาศนียบัตร PDF',
+    message: 'สอบผ่านแบบทดสอบ HTML5 & CSS3 แล้วค่ะ ขอบคุณสำหรับเนื้อหาที่เข้าใจง่ายมากค่ะ',
+    status: 'resolved',
+    created_at: daysAgo(5),
+    updated_at: daysAgo(4),
+  },
 ];
 
 let seq = {
-  course: 7,
-  lesson: 11,
-  quiz: 3,
-  question: 5,
-  option: 15,
-  enrollment: 3,
-  progress: 6,
-  attempt: 3,
+  course: 6,
+  lesson: 12,
+  quiz: 5,
+  question: 15,
+  option: 48,
+  enrollment: 5,
+  progress: 8,
+  attempt: 4,
   answer: 0,
-  notification: 3,
-  message: 1,
+  notification: 5,
+  message: 2,
 };
 
 const norm = (sql: string) => sql.replace(/\s+/g, ' ').trim();
