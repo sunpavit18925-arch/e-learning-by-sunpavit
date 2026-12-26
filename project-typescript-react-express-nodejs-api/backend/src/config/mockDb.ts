@@ -159,7 +159,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 2,
     category_id: 1,
-    thumbnail_url: 'course_696dde3c8c284.png',
+    thumbnail_url: 'https://img.youtube.com/vi/pQN-pnXPaVg/maxresdefault.jpg',
     created_at: daysAgo(48),
   },
   {
@@ -170,7 +170,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 2,
     category_id: 1,
-    thumbnail_url: 'course_696ddfb5ca40c.jpg',
+    thumbnail_url: 'https://img.youtube.com/vi/hdI2bqOjy3c/maxresdefault.jpg',
     created_at: daysAgo(42),
   },
   {
@@ -181,7 +181,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 3,
     category_id: 2,
-    thumbnail_url: 'course_698d6729a712f.png',
+    thumbnail_url: 'https://img.youtube.com/vi/SccSCuHhOw0/maxresdefault.jpg',
     created_at: daysAgo(35),
   },
   {
@@ -192,7 +192,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 4,
     category_id: 3,
-    thumbnail_url: 'course_19_1770628194.jpg',
+    thumbnail_url: 'https://img.youtube.com/vi/HXV3zeQKqGY/maxresdefault.jpg',
     created_at: daysAgo(28),
   },
   {
@@ -203,7 +203,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 3,
     category_id: 5,
-    thumbnail_url: 'course_30_1770628215.jpg',
+    thumbnail_url: 'https://img.youtube.com/vi/8JJ101D3knE/maxresdefault.jpg',
     created_at: daysAgo(20),
   },
   {
@@ -214,7 +214,7 @@ const courses: CourseRow[] = [
     price: 0,
     instructor_id: 4,
     category_id: 4,
-    thumbnail_url: 'course_699fc415e5b8c.jpg',
+    thumbnail_url: 'https://img.youtube.com/vi/nu_pCVPKzTk/maxresdefault.jpg',
     created_at: daysAgo(12),
   },
 ];
@@ -222,9 +222,9 @@ const courses: CourseRow[] = [
 // Every lesson uses a real, embeddable YouTube programming tutorial
 const lessons: LessonRow[] = [
   // Course 1: HTML5 & CSS3
-  { lesson_id: 1, course_id: 1, title: 'โครงสร้างพื้นฐานของ HTML5 และ Semantic Tags', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=kUMe1FH4CDg', order_index: 1 },
+  { lesson_id: 1, course_id: 1, title: 'โครงสร้างพื้นฐานของ HTML5 และ Semantic Tags', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=pQN-pnXPaVg', order_index: 1 },
   { lesson_id: 2, course_id: 1, title: 'จัดเลย์เอาต์หน้าเว็บด้วย CSS Flexbox ใน 15 นาที', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=fYq5PXgSsbE', order_index: 2 },
-  { lesson_id: 3, course_id: 1, title: 'เจาะลึก HTML Full Course สร้างหน้าเว็บตั้งแต่ต้นจนจบ', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=pQN-pnXPaVg', order_index: 3 },
+  { lesson_id: 3, course_id: 1, title: 'ต่อยอดสู่ Full-Stack Web ด้วย HTML & CSS จริง', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=nu_pCVPKzTk', order_index: 3 },
 
   // Course 2: Modern JavaScript
   { lesson_id: 4, course_id: 2, title: 'JavaScript Crash Course: ตัวแปร, ฟังก์ชัน และ DOM', content_type: 'video', content_url: 'https://www.youtube.com/watch?v=hdI2bqOjy3c', order_index: 1 },

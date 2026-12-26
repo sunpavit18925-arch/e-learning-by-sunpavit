@@ -91,7 +91,9 @@ export function prefetchApi(url: string) {
 }
 
 export function imageUrl(file: string | null | undefined) {
-  return file ? `/uploads/${encodeURIComponent(file.split(/[\\/]/).pop() || '')}` : '/image/pic_default.jpg';
+  if (!file) return '/image/pic_default.jpg';
+  if (/^https?:\/\//i.test(file)) return file;
+  return `/uploads/${encodeURIComponent(file.split(/[\\/]/).pop() || '')}`;
 }
 
 export function formatDate(value: string) {
